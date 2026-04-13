@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package payment.v1;
+
+option go_package = "github.com/Temych228/ap2-protos-go/payment/v1;paymentv1";
+
+service PaymentService {
+  rpc ProcessPayment(PaymentRequest) returns (PaymentResponse);
+}
+
+message PaymentRequest {
+  string order_id = 1;
+  int64 amount = 2;
+}
+
+message PaymentResponse {
+  string status = 1;
+  string transaction_id = 2;
+}

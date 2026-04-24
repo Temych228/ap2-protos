@@ -6,6 +6,16 @@ option go_package = "github.com/Temych228/ap2-protos-go/payment/v1;paymentv1";
 
 service PaymentService {
   rpc ProcessPayment(PaymentRequest) returns (PaymentResponse);
+  rpc GetPaymentStats(GetPaymentStatsRequest) returns (PaymentStats);
+}
+
+message GetPaymentStatsRequest {}
+
+message PaymentStats {
+  int64 total_count = 1;
+  int64 authorized_count = 2;
+  int64 declined_count = 3;
+  int64 total_amount = 4; // sum of all payments in cents
 }
 
 message PaymentRequest {

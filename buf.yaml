@@ -1,0 +1,12 @@
+version: v2
+modules:
+  - path: order/v1
+  - path: payment/v1
+deps:
+  - buf.build/googleapis/googleapis
+lint:
+  use:
+    - DEFAULT
+breaking:
+  use:
+    - FILE
